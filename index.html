@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gogaigogogo — рикролл по любой кнопке</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 30% 20%, #0a0f1a, #03060b);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+        }
+
+        .card {
+            max-width: 620px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(14px);
+            border-radius: 2.5rem;
+            border: 2px solid #00ee8844;
+            padding: 2rem 1.8rem;
+            text-align: center;
+            box-shadow: 0 0 2rem #00ff8822;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #b3ffaa, #60ff90);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ffcc66;
+            background: #000000aa;
+            display: inline-block;
+            padding: 0.2rem 2rem;
+            border-radius: 3rem;
+            margin: 1rem 0;
+        }
+
+        button {
+            background: #1e3a2a;
+            border: none;
+            border-bottom: 4px solid #8bc34a;
+            padding: 0.8rem 1rem;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #e3ffe3;
+            width: 100%;
+            border-radius: 3rem;
+            cursor: pointer;
+            margin: 0.6rem 0;
+            font-family: monospace;
+            transition: 0.05s linear;
+        }
+
+        button:active {
+            transform: scale(0.98);
+            border-bottom-width: 2px;
+        }
+
+        /* Модальное окно — рамка как в CMD */
+        .cmd-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(5px);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', monospace;
+        }
+
+        .cmd-window {
+            width: 90%;
+            max-width: 1000px;
+            background: #0c0c0c;
+            border-radius: 18px;
+            box-shadow: 0 0 0 2px #3aff6e;
+            overflow: hidden;
+        }
+
+        .cmd-header {
+            background: #1a1f1a;
+            padding: 10px 16px;
+            display: flex;
+            gap: 12px;
+            border-bottom: 2px solid #2a5a2a;
+        }
+
+        .cmd-dot {
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: #ff5f56;
+        }
+        .cmd-dot:nth-child(2) { background: #ffbd2e; }
+        .cmd-dot:nth-child(3) { background: #27c93f; }
+
+        .cmd-title {
+            color: #aaffaa;
+            font-size: 0.8rem;
+            margin-left: 12px;
+            font-weight: bold;
+        }
+
+        .cmd-body {
+            background: #0e100e;
+            padding: 1.5rem;
+        }
+
+        .rick-pre {
+            background: #000;
+            color: #44ff44;
+            font-family: monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            padding: 16px;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .cmd-close {
+            background: #1d2d1d;
+            border: 2px solid #3a8a3a;
+            padding: 8px 28px;
+            margin-top: 18px;
+            border-radius: 40px;
+            color: #ccffcc;
+            cursor: pointer;
+            font-family: monospace;
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            color: #7aa87a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="logo">⚡ GOGAIGOGOGO.RU ⚡</div>
+    <div class="price">69 ₽ — ПРЕМИУМ</div>
+
+    <button id="subBtn">💎 ПОДПИСАТЬСЯ 69 ₽ 💎</button>
+    <button id="gtaBtn">🎮 СКАЧАТЬ GTA 7 🎮</button>
+    <button id="maxBtn">🔥 СКАЧАТЬ MAX 2 🔥</button>
+
+    <footer>👇 Любая кнопка = рикролл в стиле CMD</footer>
+</div>
+
+<script>
+    // ТОЧНАЯ АНИМАЦИЯ как в curl (без текста внизу)
+    const rickAnimation = `
+[32m
+        ███╗   ██╗███████╗██╗   ██╗███████╗██████╗ 
+        ████╗  ██║██╔════╝██║   ██║██╔════╝██╔══██╗
+        ██╔██╗ ██║█████╗  ██║   ██║█████╗  ██████╔╝
+        ██║╚██╗██║██╔══╝  ╚██╗ ██╔╝██╔══╝  ██╔══██╗
+        ██║ ╚████║███████╗ ╚████╔╝ ███████╗██║  ██║
+        ╚═╝  ╚═══╝╚══════╝  ╚═══╝  ╚══════╝╚═╝  ╚═╝
+        
+      ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+      ░█▀▀░█▀█░█▀▄░█▀▀░█░█░░░█▀▀░█▀█░█▀█░█▀▀░█▀▀░░
+      ░█░░░█░█░█░█░█▀▀░▄▀▄░░░█░░░█░█░█░█░█▀▀░█░░░░
+      ░▀▀▀░▀▀▀░▀▀░░▀▀▀░▀░▀░░░▀▀▀░▀▀▀░▀░▀░▀▀▀░▀▀▀░░
+      ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+      
+   [92m  NEVER GONNA GIVE YOU UP
+      NEVER GONNA LET YOU DOWN
+      NEVER GONNA RUN AROUND AND DESERT YOU[0m
+
+   [36m  curl ascii.live/rick [0m
+`;
+
+    function showRickroll() {
+        const modal = document.createElement('div');
+        modal.className = 'cmd-modal';
+        modal.innerHTML = `
+            <div class="cmd-window">
+                <div class="cmd-header">
+                    <div class="cmd-dot"></div>
+                    <div class="cmd-dot"></div>
+                    <div class="cmd-dot"></div>
+                    <div class="cmd-title">C:\Windows\system32\cmd.exe</div>
+                </div>
+                <div class="cmd-body">
+                    <pre class="rick-pre">${rickAnimation}</pre>
+                    <div style="text-align:center;">
+                        <button class="cmd-close">✖ ЗАКРЫТЬ ✖</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+        document.body.style.overflow = 'hidden';
+
+        const closeBtn = modal.querySelector('.cmd-close');
+        const closeModal = () => {
+            modal.remove();
+            document.body.style.overflow = '';
+        };
+        closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+    }
+
+    // Все три кнопки -> рикролл
+    document.getElementById('subBtn').onclick = showRickroll;
+    document.getElementById('gtaBtn').onclick = showRickroll;
+    document.getElementById('maxBtn').onclick = showRickroll;
+</script>
+</body>
+</html>
